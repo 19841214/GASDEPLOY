@@ -18,6 +18,27 @@
             font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
             background-color: #fcfcfd;
             color: #1e293b;
+            margin: 0;
+            overflow: hidden; /* 初始鎖定捲軸，點擊開始後釋放 */
+        }
+
+        /* 開頭點擊頁面 */
+        #entry-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #entry-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.1);
         }
 
         .glass-nav {
@@ -82,146 +103,273 @@
             opacity: 1;
         }
 
-        /* 隱藏捲軸但保留功能 */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        .community-icon {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .music-playing .bar {
+            animation: music-bar 1s ease-in-out infinite;
         }
-        .community-icon:hover {
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 0 15px rgba(79, 70, 229, 0.3);
+        @keyframes music-bar {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        .entry-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .entry-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255,255,255,0.1);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.6s ease;
+        }
+        .entry-button:hover::after {
+            transform: translate(-50%, -50%) scale(1);
         }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- 導航欄 -->
-    <nav class="glass-nav border-b border-slate-200/60 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
-                        <i class="fas fa-rocket text-lg"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">GAS Project Hub</h1>
-                        <p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Automation Solutions</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <span class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-amber-50 text-amber-600 text-xs font-bold rounded-full border border-amber-100 update-badge">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-                        </span>
-                        內容陸續更新中...
-                    </span>
-                    <a href="https://www.facebook.com/share/1DqfKtz6S1/" target="_blank" class="flex items-center gap-2 group">
-                        <img src="https://i.postimg.cc/VLyFKjN9/616555690-26194152073509691-4700311573255402465-n.jpg" alt="粉絲社群" class="w-10 h-10 rounded-full object-cover border-2 border-indigo-100 shadow-sm community-icon">
-                        <span class="hidden lg:block text-sm font-bold text-slate-600 group-hover:text-indigo-600 transition-colors">粉絲社群</span>
-                    </a>
+    <!-- 開頭點擊頁面 -->
+    <div id="entry-screen">
+        <div class="text-center space-y-8 px-4">
+            <div class="relative inline-block">
+                <div class="w-24 h-24 bg-indigo-600 rounded-[2rem] flex items-center justify-center text-white shadow-2xl shadow-indigo-200 animate-bounce">
+                    <i class="fas fa-rocket text-4xl"></i>
                 </div>
             </div>
-        </div>
-    </nav>
-
-    <!-- 英雄橫幅 -->
-    <section class="hero-gradient pt-16 pb-24 px-4 overflow-hidden relative">
-        <div class="max-w-7xl mx-auto text-center relative z-10">
-            <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold tracking-wide border border-indigo-100">
-                🚀 Google Apps Script 專案實踐彙整
+            <div class="space-y-2">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">GAS Project Hub</h1>
+                <p class="text-slate-400 font-medium tracking-widest uppercase text-sm">Automate Your Success</p>
             </div>
-            <h2 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">
-                讓自動化流程 <br><span class="text-indigo-600">成就你的高效工作</span>
-            </h2>
-            <p class="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-                這裡彙整了我開發的所有 GAS 腳本與雲端應用，
-                <span class="font-semibold text-slate-700 underline decoration-indigo-200 decoration-2 underline-offset-4">內容持續增加中</span>，幫助你輕鬆串連 Google 服務。
-            </p>
-        </div>
-        <!-- 裝飾元素 -->
-        <div class="absolute top-20 left-10 w-64 h-64 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-        <div class="absolute bottom-10 right-10 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-    </section>
-
-    <!-- 主內容區 -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12">
-        <!-- 篩選與狀態 -->
-        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
-            <div class="flex items-center gap-4 bg-white p-2 rounded-2xl shadow-sm border border-slate-100">
-                <div id="project-count" class="px-4 py-1.5 text-sm font-medium text-slate-600 border-r border-slate-100">
-                    載入中...
-                </div>
-                <div class="px-4 py-1.5 text-sm font-medium text-indigo-600 flex items-center gap-2">
-                    <i class="fas fa-sort-amount-down-alt"></i>
-                    難度由簡到難
-                </div>
-            </div>
-            
-            <div class="sm:hidden flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-600 text-xs font-bold rounded-full border border-amber-100 update-badge">
-                內容陸續更新中...
-            </div>
-        </div>
-
-        <!-- 載入中狀態 -->
-        <div id="status-container" class="flex flex-col items-center justify-center py-32">
-            <div class="loading-dots flex space-x-2 mb-4">
-                <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
-                <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
-                <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
-            </div>
-            <p class="text-slate-400 font-medium tracking-wide">同步雲端資料中</p>
-        </div>
-
-        <!-- 錯誤提示 -->
-        <div id="error-container" class="bg-white border border-red-100 p-8 rounded-3xl text-center shadow-xl shadow-red-50 hidden">
-            <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                <i class="fas fa-exclamation-triangle"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-800 mb-2">資料讀取失敗</h3>
-            <p class="text-slate-500 mb-6">請確認 CSV 網址是否正確，或是試算表是否已發布為網路版本。</p>
-            <button onclick="fetchProjects()" class="px-6 py-2 bg-slate-900 text-white rounded-xl hover:bg-slate-800 transition-all font-medium">重新嘗試</button>
-        </div>
-
-        <!-- 專案列表網格 -->
-        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-20">
-            <!-- 卡片由 JS 生成 -->
-        </div>
-    </main>
-
-    <!-- 彈出視窗 (Modal) -->
-    <div id="modal-overlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 opacity-0 modal-overlay overflow-y-auto">
-        <div class="relative w-full max-w-2xl bg-white rounded-[2.5rem] shadow-2xl modal-content flex flex-col overflow-hidden">
-            <!-- 關閉按鈕 -->
-            <button onclick="closeModal()" class="absolute top-6 right-6 z-10 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors shadow-sm border border-slate-100">
-                <i class="fas fa-times"></i>
+            <button id="start-btn" class="entry-button px-12 py-4 bg-slate-900 text-white rounded-2xl font-bold text-lg shadow-xl shadow-slate-200 hover:bg-indigo-600 hover:shadow-indigo-200 transition-all active:scale-95 flex items-center gap-3 mx-auto">
+                開始探索 <i class="fas fa-chevron-right text-xs"></i>
             </button>
-
-            <!-- 內容容器 -->
-            <div id="modal-body" class="p-0">
-                <!-- 由 JS 動態填充 -->
-            </div>
+            <p class="text-slate-400 text-xs italic">建議開啟音訊以獲得最佳體驗</p>
         </div>
     </div>
 
-    <footer class="bg-white border-t border-slate-100 py-16">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <div class="flex flex-col items-center gap-6 mb-8">
-                <a href="https://www.facebook.com/share/1DqfKtz6S1/" target="_blank" class="group flex flex-col items-center gap-3">
-                    <img src="https://i.postimg.cc/VLyFKjN9/616555690-26194152073509691-4700311573255402465-n.jpg" alt="粉絲社群" class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-xl group-hover:scale-105 transition-transform">
-                    <span class="text-sm font-bold text-slate-700 group-hover:text-indigo-600 transition-colors tracking-wide">加入我的粉絲社群</span>
-                </a>
+    <!-- 主頁面內容 -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000 min-h-screen flex flex-col">
+        <!-- 音樂控制懸浮按鈕 -->
+        <div class="fixed bottom-8 left-8 z-[200] flex items-center gap-3">
+            <button id="music-toggle" class="w-14 h-14 bg-white rounded-full shadow-2xl border border-slate-100 flex items-center justify-center text-slate-400 hover:text-indigo-600 transition-all hover:scale-110 active:scale-95 group">
+                <div class="flex items-end gap-0.5 music-playing hidden" id="music-bars">
+                    <div class="bar w-1 bg-indigo-500 rounded-full" style="animation-delay: 0.1s"></div>
+                    <div class="bar w-1 bg-indigo-500 rounded-full" style="animation-delay: 0.3s"></div>
+                    <div class="bar w-1 bg-indigo-500 rounded-full" style="animation-delay: 0.2s"></div>
+                </div>
+                <i class="fas fa-volume-mute text-lg" id="music-icon"></i>
+            </button>
+            <div id="music-status" class="bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-xl border border-slate-100 text-xs font-bold text-slate-500 opacity-0 -translate-x-4 transition-all pointer-events-none">
+                Lofi Focus Mode
             </div>
-            <p class="text-slate-400 text-sm font-medium">© <span id="year"></span> GAS Project Hub. 打造更聰明的數位流程</p>
-            <p class="text-slate-300 text-[10px] mt-2 tracking-widest uppercase italic">Stay Automated, Stay Creative</p>
         </div>
-    </footer>
+
+        <!-- 導航欄 -->
+        <nav class="glass-nav border-b border-slate-200/60 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20 items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+                            <i class="fas fa-rocket text-lg"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">GAS Project Hub</h1>
+                            <p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Automation Solutions</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-amber-50 text-amber-600 text-xs font-bold rounded-full border border-amber-100 update-badge">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                            </span>
+                            內容陸續更新中...
+                        </span>
+                        <a href="https://www.facebook.com/share/1DqfKtz6S1/" target="_blank" class="flex items-center gap-2 group">
+                            <img src="https://i.postimg.cc/VLyFKjN9/616555690-26194152073509691-4700311573255402465-n.jpg" alt="粉絲社群" class="w-10 h-10 rounded-full object-cover border-2 border-indigo-100 shadow-sm community-icon">
+                            <span class="hidden lg:block text-sm font-bold text-slate-600 group-hover:text-indigo-600 transition-colors">粉絲社群</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 英雄橫幅 -->
+        <section class="hero-gradient pt-16 pb-24 px-4 overflow-hidden relative">
+            <div class="max-w-7xl mx-auto text-center relative z-10">
+                <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold tracking-wide border border-indigo-100">
+                    🚀 Google Apps Script 專案實踐彙整
+                </div>
+                <h2 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">
+                    讓自動化流程 <br><span class="text-indigo-600">成就你的高效工作</span>
+                </h2>
+                <p class="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                    這裡彙整了我開發的所有 GAS 腳本與雲端應用，
+                    <span class="font-semibold text-slate-700 underline decoration-indigo-200 decoration-2 underline-offset-4">內容持續增加中</span>，幫助你輕鬆串連 Google 服務。
+                </p>
+            </div>
+            <div class="absolute top-20 left-10 w-64 h-64 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute bottom-10 right-10 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        </section>
+
+        <!-- 主內容區 -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 flex-grow">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+                <div class="flex items-center gap-4 bg-white p-2 rounded-2xl shadow-sm border border-slate-100">
+                    <div id="project-count" class="px-4 py-1.5 text-sm font-medium text-slate-600 border-r border-slate-100">
+                        載入中...
+                    </div>
+                    <div class="px-4 py-1.5 text-sm font-medium text-indigo-600 flex items-center gap-2">
+                        <i class="fas fa-sort-amount-down-alt"></i>
+                        難度由簡到難
+                    </div>
+                </div>
+            </div>
+
+            <div id="status-container" class="flex flex-col items-center justify-center py-32">
+                <div class="loading-dots flex space-x-2 mb-4">
+                    <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
+                    <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
+                    <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
+                </div>
+                <p class="text-slate-400 font-medium tracking-wide">同步雲端資料中</p>
+            </div>
+
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-20"></div>
+        </main>
+
+        <!-- 彈出視窗 (Modal) -->
+        <div id="modal-overlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 opacity-0 modal-overlay overflow-y-auto">
+            <div class="relative w-full max-w-2xl bg-white rounded-[2.5rem] shadow-2xl modal-content flex flex-col overflow-hidden">
+                <button onclick="closeModal()" class="absolute top-6 right-6 z-10 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors shadow-sm border border-slate-100">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="modal-body" class="p-0"></div>
+            </div>
+        </div>
+
+        <footer class="bg-white border-t border-slate-100 py-16">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <div class="flex flex-col items-center gap-6 mb-8">
+                    <a href="https://www.facebook.com/share/1DqfKtz6S1/" target="_blank" class="group flex flex-col items-center gap-3">
+                        <img src="https://i.postimg.cc/VLyFKjN9/616555690-26194152073509691-4700311573255402465-n.jpg" alt="粉絲社群" class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-xl group-hover:scale-105 transition-transform">
+                        <span class="text-sm font-bold text-slate-700 group-hover:text-indigo-600 transition-colors tracking-wide">加入我的粉絲社群</span>
+                    </a>
+                </div>
+                <p class="text-slate-400 text-sm font-medium">© <span id="year"></span> GAS Project Hub. 打造更聰明的數位流程</p>
+                <!-- 註記 BGM & SFX 來源 -->
+                <p class="text-slate-300 text-[10px] mt-2 tracking-widest uppercase italic">BGM & SFX Powered by Pixabay</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 音頻資源 -->
+    <audio id="bgm" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=fassounds-lofi-study-calm-peaceful-chill-hop-112191.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-click" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/20/audio_48f8ef70c3.mp3?filename=freesound_community-monologueblip10-98051.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-hover" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/26/audio_a305252c5a.mp3?filename=freesound_community-back-tick-107822.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-success" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" type="audio/mpeg">
+    </audio>
 
     <script>
         const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRBXJ5NIdVW8eOH0m3pmpnZpojkW2qJPFkpKvp_M8SSo6Wh7gLNz65gjBTdcFgzwFqsf2aI1SQBdche/pub?gid=0&single=true&output=csv';
         let allProjects = [];
+
+        // 音頻控制
+        const bgm = document.getElementById('bgm');
+        const sfxClick = document.getElementById('sfx-click');
+        const sfxHover = document.getElementById('sfx-hover');
+        const sfxSuccess = document.getElementById('sfx-success');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const musicBars = document.getElementById('music-bars');
+        const musicStatus = document.getElementById('music-status');
+        let isMusicEnabled = false;
+
+        bgm.volume = 0.15;
+        sfxClick.volume = 0.5;
+        sfxHover.volume = 0.3;
+        sfxSuccess.volume = 0.4;
+
+        function playSfx(type) {
+            if (!isMusicEnabled) return;
+            let sound;
+            if (type === 'click') sound = sfxClick;
+            else if (type === 'hover') sound = sfxHover;
+            else if (type === 'success') sound = sfxSuccess;
+            
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play();
+            }
+        }
+
+        // 開頭畫面邏輯
+        const entryScreen = document.getElementById('entry-screen');
+        const startBtn = document.getElementById('start-btn');
+        const mainContent = document.getElementById('main-content');
+
+        startBtn.addEventListener('click', () => {
+            isMusicEnabled = true;
+            bgm.play().catch(() => {});
+            
+            // UI 切換動畫
+            entryScreen.classList.add('fade-out');
+            mainContent.classList.remove('opacity-0');
+            
+            // 釋放捲軸限制
+            document.body.style.overflow = 'auto'; 
+            
+            // 更新音樂切換鈕狀態
+            musicIcon.classList.add('hidden');
+            musicBars.classList.remove('hidden');
+            musicStatus.style.opacity = '1';
+            musicStatus.style.transform = 'translateX(0)';
+
+            playSfx('click');
+        });
+
+        musicToggle.addEventListener('click', () => {
+            if (bgm.paused) {
+                bgm.play();
+                musicIcon.classList.add('hidden');
+                musicBars.classList.remove('hidden');
+                musicStatus.style.opacity = '1';
+                musicStatus.style.transform = 'translateX(0)';
+                isMusicEnabled = true;
+            } else {
+                bgm.pause();
+                musicIcon.classList.remove('hidden');
+                musicBars.classList.add('hidden');
+                musicStatus.style.opacity = '0';
+                musicStatus.style.transform = 'translateX(-1rem)';
+                isMusicEnabled = false;
+            }
+            playSfx('click');
+        });
+
+        // 偵測頁面可見性：離開頁面自動暫停
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                bgm.pause();
+            } else if (document.visibilityState === 'visible' && isMusicEnabled) {
+                // 如果回到分頁且原本有開啟音樂，則恢復播放
+                bgm.play().catch(e => console.log("恢復播放受阻"));
+            }
+        });
 
         document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -231,7 +379,6 @@
             for(let i=1; i<=5; i++) {
                 stars += `<i class="fas fa-circle text-[8px] ${i <= val ? 'text-indigo-500' : 'text-slate-200'}"></i>`;
             }
-            
             let label = '未知';
             let color = 'bg-slate-100 text-slate-500';
             if (val <= 1) { label = '極易'; color = 'bg-emerald-50 text-emerald-600'; }
@@ -239,13 +386,11 @@
             else if (val === 3) { label = '進階'; color = 'bg-amber-50 text-amber-600'; }
             else if (val === 4) { label = '專業'; color = 'bg-orange-50 text-orange-600'; }
             else if (val >= 5) { label = '核心'; color = 'bg-rose-50 text-rose-600'; }
-
             return `
                 <div class="flex items-center gap-3">
                     ${showLabel ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${color}">${label}</span>` : ''}
                     <div class="flex gap-1">${stars}</div>
-                </div>
-            `;
+                </div>`;
         }
 
         function getPlatformBadge(platform) {
@@ -256,13 +401,11 @@
             if (p.includes('mail') || p.includes('郵件')) icon = 'fa-envelope';
             if (p.includes('calendar') || p.includes('日曆')) icon = 'fa-calendar-alt';
             if (p.includes('line')) icon = 'fa-comment';
-
             return `
                 <div class="flex items-center gap-1.5 text-slate-400 font-semibold text-xs uppercase tracking-wider">
                     <i class="fas ${icon}"></i>
                     <span>${platform}</span>
-                </div>
-            `;
+                </div>`;
         }
 
         function parseCSV(text) {
@@ -270,25 +413,18 @@
             let currentField = "";
             let insideQuotes = false;
             let currentRow = [];
-
             for (let i = 0; i < text.length; i++) {
                 const char = text[i];
                 const nextChar = text[i + 1];
-
                 if (char === '"' && insideQuotes && nextChar === '"') {
-                    currentField += '"';
-                    i++;
+                    currentField += '"'; i++;
                 } else if (char === '"') {
                     insideQuotes = !insideQuotes;
                 } else if (char === ',' && !insideQuotes) {
-                    currentRow.push(currentField);
-                    currentField = "";
+                    currentRow.push(currentField); currentField = "";
                 } else if ((char === '\r' || char === '\n') && !insideQuotes) {
                     if (currentField || currentRow.length > 0) {
-                        currentRow.push(currentField);
-                        rows.push(currentRow);
-                        currentRow = [];
-                        currentField = "";
+                        currentRow.push(currentField); rows.push(currentRow); currentRow = []; currentField = "";
                     }
                     if (char === '\r' && nextChar === '\n') i++;
                 } else {
@@ -296,17 +432,16 @@
                 }
             }
             if (currentField || currentRow.length > 0) {
-                currentRow.push(currentField);
-                rows.push(currentRow);
+                currentRow.push(currentField); rows.push(currentRow);
             }
             return rows;
         }
 
         function openModal(index) {
+            playSfx('click');
             const p = allProjects[index];
             const modalBody = document.getElementById('modal-body');
             const overlay = document.getElementById('modal-overlay');
-
             const imgUrl = p.thumbnail || `https://via.placeholder.com/800x500/f1f5f9/64748b?text=${encodeURIComponent(p.name)}`;
 
             modalBody.innerHTML = `
@@ -330,56 +465,37 @@
                              ${getDifficultyHtml(p.complexity)}
                         </div>
                     </div>
-
                     <div class="space-y-6">
                         <div>
                             <h4 class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-3 ml-1">專案詳情說明</h4>
                             <div class="text-slate-600 leading-relaxed text-base whitespace-pre-wrap bg-slate-50/50 p-6 rounded-[1.5rem] border border-slate-100/50">${p.description}</div>
                         </div>
-
-                        <a href="${p.link}" target="_blank" class="flex items-center justify-center gap-3 w-full bg-slate-900 hover:bg-indigo-600 text-white font-bold py-4 rounded-[1.25rem] transition-all shadow-xl shadow-slate-200 group/btn">
+                        <a href="${p.link}" target="_blank" onclick="playSfx('click')" class="flex items-center justify-center gap-3 w-full bg-slate-900 hover:bg-indigo-600 text-white font-bold py-4 rounded-[1.25rem] transition-all shadow-xl shadow-slate-200 group/btn">
                             <span>立即前往專案平台</span>
                             <i class="fas fa-external-link-alt text-xs group-hover/btn:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
-                </div>
-            `;
-
+                </div>`;
             overlay.classList.add('active');
             document.body.style.overflow = 'hidden'; 
         }
 
         function closeModal() {
+            playSfx('click');
             const overlay = document.getElementById('modal-overlay');
             overlay.classList.remove('active');
-            document.body.style.overflow = '';
+            document.body.style.overflow = 'auto'; // 關閉 Modal 後恢復主頁滾動
         }
-
-        document.getElementById('modal-overlay').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
 
         async function fetchProjects() {
             const grid = document.getElementById('project-grid');
             const status = document.getElementById('status-container');
-            const errorMsg = document.getElementById('error-container');
             const countLabel = document.getElementById('project-count');
-
-            status.classList.remove('hidden');
-            errorMsg.classList.add('hidden');
-            grid.innerHTML = '';
-
             try {
                 const response = await fetch(CSV_URL);
                 if (!response.ok) throw new Error('Fetch failed');
-                
                 const csvText = await response.text();
                 const rawData = parseCSV(csvText);
-                
                 allProjects = rawData.slice(1).map(row => ({
                     name: row[0]?.trim(),
                     platform: row[1]?.trim() || 'General',
@@ -390,7 +506,6 @@
                 })).filter(p => p.name);
 
                 allProjects.sort((a, b) => a.complexity - b.complexity);
-
                 countLabel.innerHTML = `共計 <b>${allProjects.length}</b> 個專案`;
 
                 if (allProjects.length === 0) {
@@ -399,7 +514,7 @@
                     allProjects.forEach((p, index) => {
                         const card = document.createElement('div');
                         card.className = 'bg-white rounded-[2rem] overflow-hidden border border-slate-100 card-shadow flex flex-col group';
-                        
+                        card.onmouseenter = () => playSfx('hover');
                         const imgUrl = p.thumbnail || `https://via.placeholder.com/600x400/f1f5f9/64748b?text=${encodeURIComponent(p.name)}`;
 
                         card.innerHTML = `
@@ -409,9 +524,7 @@
                                     <span class="bg-white/90 backdrop-blur-md text-slate-900 px-4 py-2 rounded-full text-xs font-bold shadow-lg">點擊查看詳情</span>
                                 </div>
                                 <div class="absolute top-4 left-4">
-                                    <div class="px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-slate-700 shadow-sm border border-white/20">
-                                        #${index + 1}
-                                    </div>
+                                    <div class="px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-slate-700 shadow-sm border border-white/20">#${index + 1}</div>
                                 </div>
                             </div>
                             <div class="p-8 flex flex-col flex-grow">
@@ -420,24 +533,20 @@
                                     ${getDifficultyHtml(p.complexity)}
                                 </div>
                                 <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors cursor-pointer" onclick="openModal(${index})">${p.name}</h3>
-                                <p class="text-slate-500 text-sm leading-relaxed mb-8 flex-grow line-clamp-2 italic">
-                                    "${p.description}"
-                                </p>
+                                <p class="text-slate-500 text-sm leading-relaxed mb-8 flex-grow line-clamp-2 italic">"${p.description}"</p>
                                 <button onclick="openModal(${index})" class="flex items-center justify-between group/btn bg-slate-50 hover:bg-indigo-600 p-1 pl-5 rounded-2xl transition-all duration-300 w-full text-left">
                                     <span class="text-sm font-bold text-slate-700 group-hover/btn:text-white transition-colors">查看專案內容</span>
                                     <div class="w-10 h-10 bg-white group-hover/btn:bg-indigo-500 rounded-xl flex items-center justify-center text-slate-400 group-hover/btn:text-white transition-all shadow-sm">
                                         <i class="fas fa-search-plus text-xs group-hover/btn:scale-110 transition-transform"></i>
                                     </div>
                                 </button>
-                            </div>
-                        `;
+                            </div>`;
                         grid.appendChild(card);
                     });
+                    if (isMusicEnabled) playSfx('success');
                 }
             } catch (error) {
-                console.error('Error fetching projects:', error);
-                errorMsg.classList.remove('hidden');
-                countLabel.textContent = '載入失敗';
+                console.error('Error:', error);
             } finally {
                 status.classList.add('hidden');
             }
